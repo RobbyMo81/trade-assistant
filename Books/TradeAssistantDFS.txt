@@ -1,0 +1,37 @@
+trade-assistant/
+│
+├── .gitignore          # Specifies files and folders for Git to ignore.
+├── README.md           # The main project documentation file (for GitHub).
+├── requirements.txt    # Lists all Python package dependencies for easy installation.
+├── LICENSE             # The project's open-source license file (e.g., MIT).
+│
+├── .env                # (Local Use Only) Stores sensitive data like the API key. NOT committed to Git.
+├── config.json         # (Future Use) For non-secret settings like symbols, file paths, etc.
+├── rules.json          # Defines the trading strategy logic in a human-readable format.
+│
+├── database_setup.py   # One-time script to initialize the database and its tables.
+├── run_engine.py       # Main entry point to execute the core data-to-signal pipeline.
+├── analyst_bot.py      # Entry point to launch the interactive command-line analysis tool.
+├── backtester.py       # Entry point to run the strategy backtest against historical data.
+├── data_manager.py     # Standalone script for scheduled data maintenance (archiving/pruning).
+│
+├── trade_assistant/    # The main source code package for the application.
+│   ├── __init__.py     # Makes the 'trade_assistant' directory a Python package.
+│   │
+│   ├── data_fetcher.py         # Module 1: Connects to TOS API, fetches raw price data.
+│   ├── signal_calculator.py    # Module 2: Calculates all technical indicators from raw data.
+│   ├── strategy_engine.py      # Module 3: Applies rules from rules.json to signals.
+│   └── db_utils.py             # A utility module for all database interactions (CRUD, logging).
+│
+├── data/               # (Local Use Only) Contains all persistent data files. Added to .gitignore.
+│   ├── trading_system.db # The primary "hot" database for active operations.
+│   └── archive.db          # The "cold" storage database for long-term historical data.
+│
+├── docs/               # Contains all supplementary documentation.
+│   ├── architecture.md     # The Mermaid diagram and text explaining the system architecture.
+│   └── First-Light.md      # The original project planning documents.
+│
+└── tests/              # Contains all automated tests for the application modules.
+    ├── __init__.py         # Makes the 'tests' directory a Python package.
+    ├── test_data_fetcher.py
+    └── test_signal_calculator.py

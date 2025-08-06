@@ -1,0 +1,3 @@
+# Ignore sensitive and system files
+.env
+data/
