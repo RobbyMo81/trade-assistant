@@ -1,1 +1,7 @@
-# Python dependencies for Trade Assistant
+# Python dependencies for Trade Assistant# Core libraries
+pandas
+requests
+sqlalchemy
+
+# LLM integration for Analyst Bot
+google-generativeai
